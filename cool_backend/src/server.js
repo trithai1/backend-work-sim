@@ -16,4 +16,4 @@ app.get("/", healthCheck);
 
 app.use("/products", ProductsRouter);
 
-app.listen(5000, () => console.log("Server starting on port: 5000"));
+app.listen(process.env.PORT, () => console.log(`Server starting on port: ${process.env.PORT}`));
