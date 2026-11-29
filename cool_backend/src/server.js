@@ -1,7 +1,7 @@
 // initalized our backend application (node app, with express framework)
 import express from "express";
 import ProductsRouter from "./routes/products.routes.js";
-import { healthCheck } from "./controllers/controller.js";
+import { healthCheck } from "./controllers/general.controller.js";
 const app = express();
 
 // middlewhere that parses any json request to js object. else you'd have to use JSON.parse or req.body.json()
@@ -16,4 +16,4 @@ app.get("/", healthCheck);
 
 app.use("/products", ProductsRouter);
 
-app.listen(5000, () => console.log("Server starting on port: 5000"));
+app.listen(process.env.PORT, () => console.log(`Server starting on port: ${process.env.PORT}`));

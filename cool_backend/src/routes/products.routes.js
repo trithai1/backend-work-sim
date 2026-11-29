@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getProducts, createProduct, deleteProduct } from "../controllers/products.controller.js";
+import { readProducts, createProduct, updateProduct, deleteProduct } from "../controllers/products.controller.js";
 
 /**
  * HTTP Methods:
@@ -11,10 +11,12 @@ import { getProducts, createProduct, deleteProduct } from "../controllers/produc
 
 const router = Router();
 
-router.get("/", getProducts);
-
 router.post("/", createProduct);
 
-router.delete("/{id}", deleteProduct);
+router.get("{/:id}", readProducts);
+
+router.put("/:id", updateProduct);
+
+router.delete("/:id", deleteProduct);
 
 export default router;
