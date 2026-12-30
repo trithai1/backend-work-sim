@@ -2,6 +2,8 @@
 import express from "express";
 import ProductsRouter from "./routes/products.routes.js";
 import { healthCheck } from "./controllers/general.controller.js";
+
+
 const app = express();
 
 // middlewhere that parses any json request to js object. else you'd have to use JSON.parse or req.body.json()
